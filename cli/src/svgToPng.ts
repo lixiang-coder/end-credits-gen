@@ -25,6 +25,8 @@ const textToPath = async (input: string, output?: string) => {
   const outputFileName = output || path.join(process.env.TMP || os.tmpdir(), 'ecg', `tmp-path-svg${Date.now()}.svg`)
   const absoluteFilePath = path.resolve(input)
 
+  await fs.mkdir(path.dirname(outputFileName), {recursive: true})
+
   const command = `env NO_AT_BRIDGE=1 GTK_A11Y=none GTK_USE_PORTAL=0 ${inkscapeExecutable} "${absoluteFilePath}" --export-text-to-path --export-filename="${outputFileName}"`
 
   stdout.write(`${command}\n`)
@@ -39,6 +41,8 @@ const svgToPng = async (input: string, output: string) => {
   }
 
   const outputFileName = output || path.join(process.env.TMP || os.tmpdir(), 'ecg', `tmp-path-svg${Date.now()}.png`)
+
+  await fs.mkdir(path.dirname(outputFileName), {recursive: true})
 
   await execPromise(`env NO_AT_BRIDGE=1 GTK_A11Y=none GTK_USE_PORTAL=0 ${inkscapeExecutable} "${input}" --export-filename="${outputFileName}"`)
 

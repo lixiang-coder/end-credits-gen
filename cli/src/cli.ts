@@ -59,4 +59,7 @@ main()
     stdout.write('Done\n')
   })
   // eslint-disable-next-line unicorn/prefer-top-level-await
-  .catch(stderr.write)
+  .catch((error) => {
+    stderr.write(`${error instanceof Error ? error.stack ?? error.message : String(error)}\n`)
+    process.exitCode = 1
+  })
